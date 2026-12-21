@@ -1,0 +1,16 @@
+{
+  "description": "The named selectors of the container-management steps. A project whose app draws a part differently sets the same name to its own selector in worldParameters.selectors.css; the project's names win. The steps find what a person reads (a label, a heading, the text of a button) and use these only to know which part of the page they are in.",
+  "css": {
+    "login form": "form:has(input[type=\"password\"])",
+    "login refusal": ".text-danger",
+    "user menu": "button[aria-label=\"User menu toggle\"]",
+    "sidebar": "nav[aria-label=\"Main\"]",
+    "environment list": "[data-cy=\"home-endpointList-body\"]",
+    "environment card": "[role=\"listitem\"]",
+    "dashboard tile": "a[href*=\"/docker/\"]",
+    "notice": "#toast-container .toast",
+    "notice title": ".toast-title",
+    "notice message": ".toast-message",
+    "compose file input": "input[type=\"file\"][data-cy=\"stack-creation-file-upload-input\"]"
+  }
+}

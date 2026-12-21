@@ -1,0 +1,44 @@
+# The container-management app and the Docker engine it manages, as two services of the DDEV project, written by
+# the build script into .ddev/docker-compose.portainer.yaml with the releases in place of @APP_IMAGE@ and
+# @ENGINE_IMAGE@.
+#
+#   engine     a Docker engine of its own (Docker in Docker), on the project's network only (tcp://engine:2375, no
+#              TLS, never published on the host). The app manages this engine and nothing else: the host's Docker
+#              socket is never mounted anywhere.
+#   portainer  the app, from its official image, with this engine as its one environment; its data in a volume of
+#              the project. The web container's nginx sends the project's address to its port 9000.
+#
+# Each service is capped at @MEMORY_LIMIT@.
+services:
+  engine:
+    image: @ENGINE_IMAGE@
+    container_name: ddev-${DDEV_SITENAME}-engine
+    privileged: true
+    restart: "no"
+    command: ["dockerd", "--host=tcp://0.0.0.0:2375", "--host=unix:///var/run/docker.sock", "--tls=false"]
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    mem_limit: @MEMORY_LIMIT@
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    volumes:
+      - engine-data:/var/lib/docker
+  portainer:
+    image: @APP_IMAGE@
+    container_name: ddev-${DDEV_SITENAME}-portainer
+    restart: "no"
+    command: ["-H", "tcp://engine:2375"]
+    depends_on:
+      - engine
+    expose:
+      - "9000"
+    mem_limit: @MEMORY_LIMIT@
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    volumes:
+      - app-data:/data
+volumes:
+  engine-data:
+  app-data:
