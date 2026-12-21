@@ -1,0 +1,4 @@
+# The stack the suite deploys and removes: one service of the image the build makes (its command sleeps).
+services:
+  idle:
+    image: webship-idle:1.0
